@@ -154,8 +154,10 @@ internal fun LensScreen(onBack: () -> Unit, onOpenConversation: (String) -> Unit
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(bottom = KSpacing.xxl),
         ) {
-            IconButton(onClick = { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                modifier = Modifier.size(48.dp).background(Color.Black.copy(alpha = 0.45f), CircleShape)) {
+            IconButton(
+                onClick = { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                modifier = Modifier.size(48.dp).background(Color.Black.copy(alpha = 0.45f), CircleShape),
+            ) {
                 Icon(KIcons.Photos, contentDescription = stringResource(R.string.lens_gallery), tint = Color.White)
             }
             val shutterCd = stringResource(R.string.lens_shutter)

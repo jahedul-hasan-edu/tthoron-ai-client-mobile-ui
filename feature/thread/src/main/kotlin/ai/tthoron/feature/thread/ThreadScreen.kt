@@ -1,5 +1,6 @@
 package ai.tthoron.feature.thread
 
+import ai.tthoron.core.designsystem.brand.TthoronMark
 import ai.tthoron.core.designsystem.component.KComposer
 import ai.tthoron.core.designsystem.component.KInlineError
 import ai.tthoron.core.designsystem.component.KMenuAction
@@ -13,7 +14,6 @@ import ai.tthoron.core.designsystem.icon.KIcons
 import ai.tthoron.core.designsystem.theme.KShapes
 import ai.tthoron.core.designsystem.theme.KSpacing
 import ai.tthoron.core.designsystem.theme.KTheme
-import ai.tthoron.core.designsystem.brand.TthoronMark
 import ai.tthoron.core.model.ChatMessage
 import ai.tthoron.core.model.MessageStatus
 import ai.tthoron.core.model.Role
@@ -327,6 +327,7 @@ private fun MessageItem(
             ),
             modifier = modifier,
         )
+
         Role.Assistant -> Column(modifier) {
             when {
                 message.status == MessageStatus.Streaming && message.text.isEmpty() -> Text(
@@ -335,16 +336,19 @@ private fun MessageItem(
                     color = colors.onSurfaceVariant,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
+
                 else -> MarkdownText(message.text)
             }
             when (message.status) {
                 MessageStatus.Streaming -> if (message.text.isNotEmpty()) KTypingIndicator()
+
                 MessageStatus.Failed -> KInlineError(
                     message = stringResource(R.string.thread_error),
                     retryLabel = stringResource(R.string.thread_retry),
                     onRetry = onRegenerate,
                     modifier = Modifier.padding(top = KSpacing.sm),
                 )
+
                 MessageStatus.Complete, MessageStatus.Stopped -> {
                     if (message.status == MessageStatus.Stopped) {
                         Text(

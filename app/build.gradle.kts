@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.tthoron.android.application.compose)
     alias(libs.plugins.tthoron.android.hilt)
     alias(libs.plugins.play.publisher)
+    alias(libs.plugins.roborazzi)
 }
 
 /** Raw value of a JSON setting: the environment variable [name] if set (CI), else `NAME='{...}'` in .env. */
@@ -63,8 +64,11 @@ val playTarget: PlayTarget? = providers.gradleProperty("target").orNull?.let { n
     val defaults = mapOf(
         "internal" to mapOf("action" to "upload", "track" to "internal", "status" to "completed"),
         "production" to mapOf(
-            "action" to "promote", "from_track" to "internal", "track" to "production",
-            "status" to "inProgress", "user_fraction" to "0.1",
+            "action" to "promote",
+            "from_track" to "internal",
+            "track" to "production",
+            "status" to "inProgress",
+            "user_fraction" to "0.1",
         ),
     )
     val configured = envSetting("PLAY_CONFIG")?.let { raw ->
@@ -90,7 +94,9 @@ val playTarget: PlayTarget? = providers.gradleProperty("target").orNull?.let { n
         "completed" -> ReleaseStatus.COMPLETED
         else -> throw GradleException("$where.status must be draft, inProgress or completed")
     }
-    val fraction = if (status != ReleaseStatus.IN_PROGRESS) null else {
+    val fraction = if (status != ReleaseStatus.IN_PROGRESS) {
+        null
+    } else {
         section["user_fraction"]?.toDoubleOrNull()?.takeIf { it > 0.0 && it < 1.0 }
             ?: throw GradleException("$where.user_fraction must be between 0 and 1 (exclusive) when status is inProgress")
     }
@@ -128,6 +134,11 @@ android {
         versionName = "0.1.0"
     }
 
+    // local.properties is machine-specific and written by Android Studio.
+    lint.disable += "PropertyEscape"
+
+    testOptions.unitTests.isIncludeAndroidResources = true
+
     signingConfigs {
         if (hasKeystore) {
             create("release") {
@@ -153,6 +164,11 @@ android {
             // TODO(APP-001): flavors per build-logic SPEC §4.
         }
     }
+}
+
+// Baseline screenshots of every screen (src/test/.../ScreenshotTest.kt), committed to git.
+roborazzi {
+    outputDir.set(layout.projectDirectory.dir("src/test/screenshots"))
 }
 
 play {
@@ -212,4 +228,13 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
+
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.hilt.android.testing)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    kspTest(libs.hilt.compiler)
 }

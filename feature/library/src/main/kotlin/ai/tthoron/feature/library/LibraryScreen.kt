@@ -71,8 +71,14 @@ fun NavGraphBuilder.libraryScreen(onBack: () -> Unit) {
 internal sealed interface LibraryItem {
     val id: String
     val createdAt: Long
-    data class Image(val image: GeneratedImage) : LibraryItem { override val id = image.id; override val createdAt = image.createdAtEpochMs }
-    data class File(val file: LibraryFile) : LibraryItem { override val id = file.id; override val createdAt = file.createdAtEpochMs }
+    data class Image(val image: GeneratedImage) : LibraryItem {
+        override val id = image.id
+        override val createdAt = image.createdAtEpochMs
+    }
+    data class File(val file: LibraryFile) : LibraryItem {
+        override val id = file.id
+        override val createdAt = file.createdAtEpochMs
+    }
 }
 
 @HiltViewModel
@@ -106,16 +112,23 @@ internal fun LibraryScreen(onBack: () -> Unit, viewModel: LibraryViewModel = hil
                     onClick = { filter = f },
                     shape = SegmentedButtonDefaults.itemShape(i, Filter.entries.size),
                     colors = SegmentedButtonDefaults.colors(
-                        activeContainerColor = colors.surfaceContainerHigh, activeContentColor = colors.onBackground,
-                        inactiveContainerColor = colors.background, inactiveContentColor = colors.onSurfaceVariant,
-                        activeBorderColor = colors.outline, inactiveBorderColor = colors.outline,
+                        activeContainerColor = colors.surfaceContainerHigh,
+                        activeContentColor = colors.onBackground,
+                        inactiveContainerColor = colors.background,
+                        inactiveContentColor = colors.onSurfaceVariant,
+                        activeBorderColor = colors.outline,
+                        inactiveBorderColor = colors.outline,
                     ),
                 ) { Text(stringResource(f.label)) }
             }
         }
         if (shown.isEmpty()) {
-            Text(stringResource(R.string.library_empty), color = colors.onSurfaceVariant, textAlign = TextAlign.Center,
-                modifier = Modifier.padding(KSpacing.xxxl).align(Alignment.CenterHorizontally))
+            Text(
+                stringResource(R.string.library_empty),
+                color = colors.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(KSpacing.xxxl).align(Alignment.CenterHorizontally),
+            )
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
@@ -127,6 +140,7 @@ internal fun LibraryScreen(onBack: () -> Unit, viewModel: LibraryViewModel = hil
                 val tile = Modifier.aspectRatio(1f).clip(KShapes.small)
                 when (item) {
                     is LibraryItem.Image -> GeneratedArt(item.image.seed, tile.clickable { viewing = item.image })
+
                     is LibraryItem.File -> Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
@@ -134,8 +148,14 @@ internal fun LibraryScreen(onBack: () -> Unit, viewModel: LibraryViewModel = hil
                     ) {
                         Icon(KIcons.Docs, contentDescription = null, tint = colors.onBackground, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.height(KSpacing.xs))
-                        Text(item.file.name, style = MaterialTheme.typography.labelSmall, color = colors.onBackground, maxLines = 2,
-                            overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                        Text(
+                            item.file.name,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = colors.onBackground,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Center,
+                        )
                     }
                 }
             }
@@ -149,8 +169,12 @@ internal fun LibraryScreen(onBack: () -> Unit, viewModel: LibraryViewModel = hil
                 IconButton(onClick = { viewing = null }, modifier = Modifier.statusBarsPadding().padding(KSpacing.sm)) {
                     Icon(KIcons.Close, contentDescription = stringResource(R.string.library_close), tint = Color.White)
                 }
-                Text(image.prompt, color = Color.White, style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.align(Alignment.BottomStart).padding(KSpacing.xxl))
+                Text(
+                    image.prompt,
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.align(Alignment.BottomStart).padding(KSpacing.xxl),
+                )
             }
         }
     }

@@ -89,7 +89,12 @@ internal fun AccountScreen(
             KSettingsGroup {
                 KSettingsRow(KIcons.Personalize, stringResource(R.string.settings_personalization), actions.onComingSoon)
                 divider()
-                KSettingsRow(KIcons.Appearance, stringResource(R.string.settings_appearance), actions.onOpenAppearance, value = stringResource(state.themeMode.label()))
+                KSettingsRow(
+                    KIcons.Appearance,
+                    stringResource(R.string.settings_appearance),
+                    actions.onOpenAppearance,
+                    value = stringResource(state.themeMode.label()),
+                )
                 divider()
                 KSettingsRow(KIcons.Language, stringResource(R.string.settings_language), actions.onComingSoon)
                 divider()

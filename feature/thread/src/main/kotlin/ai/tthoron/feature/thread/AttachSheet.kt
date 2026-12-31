@@ -78,7 +78,9 @@ internal fun AttachSheet(onPicked: (List<Attachment>) -> Unit, onDismiss: () -> 
                     photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 }
                 AttachTile(KIcons.AttachFile, stringResource(R.string.thread_attach_files), Modifier.weight(1f)) {
-                    files.launch(arrayOf("application/pdf", "text/*", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
+                    files.launch(
+                        arrayOf("application/pdf", "text/*", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+                    )
                 }
             }
         }
@@ -108,12 +110,28 @@ internal fun AttachmentChips(items: List<Attachment>, onRemove: (Attachment) -> 
         items.forEach { a ->
             Surface(shape = KShapes.pill, color = colors.surfaceVariant) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = KSpacing.md)) {
-                    Icon(if (a.isImage) KIcons.Image else KIcons.Docs, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(16.dp))
+                    Icon(
+                        if (a.isImage) KIcons.Image else KIcons.Docs,
+                        contentDescription = null,
+                        tint = colors.onSurfaceVariant,
+                        modifier = Modifier.size(16.dp),
+                    )
                     Spacer(Modifier.size(KSpacing.xs))
-                    Text(a.name, style = MaterialTheme.typography.labelMedium, color = colors.onBackground, maxLines = 1,
-                        overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 160.dp))
+                    Text(
+                        a.name,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onBackground,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.widthIn(max = 160.dp),
+                    )
                     IconButton(onClick = { onRemove(a) }, modifier = Modifier.size(32.dp)) {
-                        Icon(KIcons.Close, contentDescription = stringResource(R.string.thread_attach_remove, a.name), tint = colors.onSurfaceVariant, modifier = Modifier.size(16.dp))
+                        Icon(
+                            KIcons.Close,
+                            contentDescription = stringResource(R.string.thread_attach_remove, a.name),
+                            tint = colors.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp),
+                        )
                     }
                 }
             }

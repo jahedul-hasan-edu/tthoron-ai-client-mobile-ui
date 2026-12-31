@@ -52,7 +52,11 @@ class ThreadViewModel @Inject constructor(
     private val messages = conversationId.flatMapLatest { id -> if (id == null) flowOf(emptyList()) else chat.messages(id) }
 
     val uiState: StateFlow<ThreadUiState> = combine(
-        conversationId, messages, draft, combine(chat.selectedModel, chat.models, ::Pair), combine(feedback, connectivity.isOnline, ::Pair),
+        conversationId,
+        messages,
+        draft,
+        combine(chat.selectedModel, chat.models, ::Pair),
+        combine(feedback, connectivity.isOnline, ::Pair),
     ) { id, msgs, text, (model, models), (votes, online) ->
         ThreadUiState(id, msgs, text, model, models, votes, offline = !online)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThreadUiState(conversationId = conversationId.value))

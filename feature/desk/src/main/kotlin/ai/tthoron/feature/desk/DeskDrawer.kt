@@ -191,14 +191,25 @@ private fun SearchField(value: String, onValueChange: (String) -> Unit, modifier
                 modifier = Modifier.weight(1f).padding(vertical = 12.dp),
                 decorationBox = { inner ->
                     Box {
-                        if (value.isEmpty()) Text(stringResource(R.string.desk_search), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                        if (value.isEmpty()) {
+                            Text(
+                                stringResource(R.string.desk_search),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.onSurfaceVariant,
+                            )
+                        }
                         inner()
                     }
                 },
             )
             if (value.isNotEmpty()) {
                 IconButton(onClick = { onValueChange("") }, modifier = Modifier.size(32.dp)) {
-                    Icon(KIcons.Close, contentDescription = stringResource(R.string.desk_clear_search), tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Icon(
+                        KIcons.Close,
+                        contentDescription = stringResource(R.string.desk_clear_search),
+                        tint = colors.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
                 }
             }
         }
@@ -260,12 +271,18 @@ private fun ChatRow(
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.desk_rename)) },
                 leadingIcon = { Icon(KIcons.Rename, contentDescription = null) },
-                onClick = { menu = false; onRename() },
+                onClick = {
+                    menu = false
+                    onRename()
+                },
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.desk_delete), color = colors.danger) },
                 leadingIcon = { Icon(KIcons.Delete, contentDescription = null, tint = colors.danger) },
-                onClick = { menu = false; onDelete() },
+                onClick = {
+                    menu = false
+                    onDelete()
+                },
             )
         }
     }
@@ -289,7 +306,14 @@ private fun AccountFooter(name: String, credits: Long, onClick: () -> Unit) {
             Text(name.take(1).uppercase(), style = MaterialTheme.typography.labelLarge, color = colors.onPrimary)
         }
         Spacer(Modifier.width(KSpacing.md))
-        Text(name, style = MaterialTheme.typography.titleSmall, color = colors.onBackground, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            name,
+            style = MaterialTheme.typography.titleSmall,
+            color = colors.onBackground,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
         KCreditsPill(amount = amount, low = credits < 100)
     }
 }
@@ -302,7 +326,9 @@ private fun RenameDialog(initial: String, onDismiss: () -> Unit, onSave: (String
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.desk_rename_title)) },
         text = { OutlinedTextField(value = text, onValueChange = { text = it }, singleLine = true, shape = KShapes.medium) },
-        confirmButton = { TextButton(onClick = { onSave(text) }, enabled = text.isNotBlank()) { Text(stringResource(R.string.desk_save), color = colors.onBackground) } },
+        confirmButton = {
+            TextButton(onClick = { onSave(text) }, enabled = text.isNotBlank()) { Text(stringResource(R.string.desk_save), color = colors.onBackground) }
+        },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.desk_cancel), color = colors.onSurfaceVariant) } },
     )
 }

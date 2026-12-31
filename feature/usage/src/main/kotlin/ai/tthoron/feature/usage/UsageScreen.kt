@@ -169,7 +169,11 @@ private fun FeatureRow(feature: UsageFeature, credits: Int, total: Int) {
             Icon(icon, contentDescription = null, tint = colors.onBackground, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(KSpacing.md))
             Text(stringResource(label), style = MaterialTheme.typography.bodyLarge, color = colors.onBackground, modifier = Modifier.weight(1f))
-            Text("${NumberFormat.getIntegerInstance().format(credits)} · ${(share * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            Text(
+                "${NumberFormat.getIntegerInstance().format(credits)} · ${(share * 100).toInt()}%",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+            )
         }
         Spacer(Modifier.height(KSpacing.sm))
         LinearProgressIndicator(

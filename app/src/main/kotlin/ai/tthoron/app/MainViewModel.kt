@@ -2,19 +2,19 @@ package ai.tthoron.app
 
 import ai.tthoron.core.domain.AppSettingsRepository
 import ai.tthoron.core.domain.AppStatusRepository
-import ai.tthoron.core.model.AppStatus
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.launch
 import ai.tthoron.core.domain.SessionRepository
+import ai.tthoron.core.model.AppStatus
 import ai.tthoron.core.model.ThemeMode
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 data class SessionState(val onboardingDone: Boolean, val signedIn: Boolean)
 

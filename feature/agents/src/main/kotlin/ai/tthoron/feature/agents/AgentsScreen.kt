@@ -91,8 +91,12 @@ internal class AgentsViewModel @Inject constructor(repo: AgentRepository, privat
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AgentsUiState())
 
-    fun onQuery(v: String) { query.value = v }
-    fun onCategory(v: String?) { category.value = v }
+    fun onQuery(v: String) {
+        query.value = v
+    }
+    fun onCategory(v: String?) {
+        category.value = v
+    }
 
     fun start(agent: Agent, onCreated: (String) -> Unit) {
         viewModelScope.launch {
@@ -121,7 +125,13 @@ internal fun AgentsScreen(onBack: () -> Unit, onOpenConversation: (String) -> Un
             Icon(KIcons.Search, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(KSpacing.sm))
             Box(Modifier.weight(1f)) {
-                if (state.query.isEmpty()) Text(stringResource(R.string.agents_search), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                if (state.query.isEmpty()) {
+                    Text(
+                        stringResource(R.string.agents_search),
+                        color = colors.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                }
                 BasicTextField(
                     value = state.query,
                     onValueChange = viewModel::onQuery,
@@ -142,12 +152,20 @@ internal fun AgentsScreen(onBack: () -> Unit, onOpenConversation: (String) -> Un
                     onClick = { viewModel.onCategory(c) },
                     label = { Text(c ?: stringResource(R.string.agents_all)) },
                     shape = KShapes.pill,
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = colors.onBackground, selectedLabelColor = colors.background, labelColor = colors.onBackground),
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = colors.onBackground,
+                        selectedLabelColor = colors.background,
+                        labelColor = colors.onBackground,
+                    ),
                 )
             }
         }
         if (state.agents.isEmpty()) {
-            Text(stringResource(R.string.agents_none), color = colors.onSurfaceVariant, modifier = Modifier.padding(KSpacing.xxl).align(Alignment.CenterHorizontally))
+            Text(
+                stringResource(R.string.agents_none),
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(KSpacing.xxl).align(Alignment.CenterHorizontally),
+            )
         }
         LazyColumn(contentPadding = PaddingValues(bottom = KSpacing.xxl), modifier = Modifier.navigationBarsPadding()) {
             items(state.agents, key = { it.id }) { agent ->
@@ -168,14 +186,24 @@ internal fun AgentsScreen(onBack: () -> Unit, onOpenConversation: (String) -> Un
     }
 
     open?.let { agent ->
-        ModalBottomSheet(onDismissRequest = { open = null }, containerColor = colors.surface, shape = KShapes.sheet,
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().padding(horizontal = KSpacing.xxl).padding(bottom = KSpacing.xxl)) {
+        ModalBottomSheet(
+            onDismissRequest = { open = null },
+            containerColor = colors.surface,
+            shape = KShapes.sheet,
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = KSpacing.xxl).padding(bottom = KSpacing.xxl),
+            ) {
                 AgentAvatar(agent, 64)
                 Spacer(Modifier.height(KSpacing.md))
                 Text(agent.name, style = MaterialTheme.typography.titleLarge, color = colors.onBackground)
-                Text("${agent.category} · ${stringResource(R.string.agents_uses, NumberFormat.getIntegerInstance().format(agent.uses))}",
-                    style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                Text(
+                    "${agent.category} · ${stringResource(R.string.agents_uses, NumberFormat.getIntegerInstance().format(agent.uses))}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
                 Spacer(Modifier.height(KSpacing.lg))
                 Text(agent.description, style = MaterialTheme.typography.bodyMedium, color = colors.onBackground)
                 Spacer(Modifier.height(KSpacing.xxl))

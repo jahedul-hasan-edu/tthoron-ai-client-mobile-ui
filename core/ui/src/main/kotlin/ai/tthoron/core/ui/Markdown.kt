@@ -47,9 +47,22 @@ fun parseMarkdown(text: String): List<MdBlock> {
         val n = numbered.find(line)
         when {
             line.isBlank() -> flush()
-            h != null -> { flush(); blocks += MdBlock.Heading(h.groupValues[1].length, h.groupValues[2]) }
-            b != null -> { flush(); blocks += MdBlock.ListItem("•", b.groupValues[1]) }
-            n != null -> { flush(); blocks += MdBlock.ListItem("${n.groupValues[1]}.", n.groupValues[2]) }
+
+            h != null -> {
+                flush()
+                blocks += MdBlock.Heading(h.groupValues[1].length, h.groupValues[2])
+            }
+
+            b != null -> {
+                flush()
+                blocks += MdBlock.ListItem("•", b.groupValues[1])
+            }
+
+            n != null -> {
+                flush()
+                blocks += MdBlock.ListItem("${n.groupValues[1]}.", n.groupValues[2])
+            }
+
             else -> {
                 if (paragraph.isNotEmpty()) paragraph.append('\n')
                 paragraph.append(line)

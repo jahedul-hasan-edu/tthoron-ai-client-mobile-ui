@@ -115,9 +115,13 @@ internal fun WalletScreen(onBack: () -> Unit, viewModel: WalletViewModel = hiltV
 
     when (val step = state.step) {
         PaymentStep.None -> Unit
+
         PaymentStep.ChooseMethod -> PaymentSheet(onPick = viewModel::pay, onDismiss = viewModel::dismiss)
+
         is PaymentStep.Processing, is PaymentStep.Success, is PaymentStep.Failed ->
-            PaymentResult(step, onDone = viewModel::dismiss, onRetry = { if (step is PaymentStep.Failed) viewModel.pay(step.method) }, onChange = viewModel::startTopUp)
+            PaymentResult(step, onDone = viewModel::dismiss, onRetry = {
+                if (step is PaymentStep.Failed) viewModel.pay(step.method)
+            }, onChange = viewModel::startTopUp)
     }
 }
 
@@ -196,12 +200,20 @@ private fun TransactionRow(tx: WalletTransaction) {
                 if (tx.refunded) {
                     Spacer(Modifier.width(KSpacing.sm))
                     Surface(shape = KShapes.pill, color = colors.surfaceContainerHigh) {
-                        Text(stringResource(R.string.wallet_refunded), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = KSpacing.sm, vertical = KSpacing.xxs))
+                        Text(
+                            stringResource(R.string.wallet_refunded),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = colors.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = KSpacing.sm, vertical = KSpacing.xxs),
+                        )
                     }
                 }
             }
-            Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(tx.epochMs)), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(
+                DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(tx.epochMs)),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
         }
         Text(
             (if (incoming) "+" else "−") + fmt.format(kotlin.math.abs(tx.credits)),
@@ -226,8 +238,12 @@ private fun PaymentSheet(onPick: (PaymentMethod) -> Unit, onDismiss: () -> Unit)
         shape = KShapes.sheet,
     ) {
         Column(Modifier.padding(horizontal = KSpacing.gutter).padding(bottom = KSpacing.xxl)) {
-            Text(stringResource(R.string.wallet_pay_with), style = MaterialTheme.typography.titleMedium, color = colors.onBackground,
-                modifier = Modifier.padding(bottom = KSpacing.md))
+            Text(
+                stringResource(R.string.wallet_pay_with),
+                style = MaterialTheme.typography.titleMedium,
+                color = colors.onBackground,
+                modifier = Modifier.padding(bottom = KSpacing.md),
+            )
             PaymentMethod.entries.forEach { method ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -235,7 +251,12 @@ private fun PaymentSheet(onPick: (PaymentMethod) -> Unit, onDismiss: () -> Unit)
                 ) {
                     MethodBadge(method)
                     Spacer(Modifier.width(KSpacing.lg))
-                    Text(stringResource(method.label()), style = MaterialTheme.typography.bodyLarge, color = colors.onBackground, modifier = Modifier.weight(1f))
+                    Text(
+                        stringResource(method.label()),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.onBackground,
+                        modifier = Modifier.weight(1f),
+                    )
                     Icon(KIcons.ChevronRight, contentDescription = null, tint = colors.onSurfaceVariant)
                 }
             }
@@ -252,8 +273,11 @@ private fun MethodBadge(method: PaymentMethod) {
         PaymentMethod.Card -> KTheme.colors.surfaceContainerHigh to null
     }
     Box(Modifier.size(40.dp).background(bg, KShapes.small), contentAlignment = Alignment.Center) {
-        if (text != null) Text(text, color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-        else Icon(KIcons.Card, contentDescription = null, tint = KTheme.colors.onBackground)
+        if (text != null) {
+            Text(text, color = Color.White, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+        } else {
+            Icon(KIcons.Card, contentDescription = null, tint = KTheme.colors.onBackground)
+        }
     }
 }
 
@@ -267,8 +291,13 @@ private fun PaymentResult(step: PaymentStep, onDone: () -> Unit, onRetry: () -> 
                     is PaymentStep.Processing -> {
                         CircularProgressIndicator(color = colors.onBackground, strokeWidth = 3.dp)
                         Spacer(Modifier.height(KSpacing.lg))
-                        Text(stringResource(R.string.wallet_processing, stringResource(step.method.label())), style = MaterialTheme.typography.bodyLarge, color = colors.onBackground)
+                        Text(
+                            stringResource(R.string.wallet_processing, stringResource(step.method.label())),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = colors.onBackground,
+                        )
                     }
+
                     is PaymentStep.Success -> {
                         val scale = remember { Animatable(0.4f) }
                         LaunchedEffect(Unit) { scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy)) }
@@ -278,22 +307,32 @@ private fun PaymentResult(step: PaymentStep, onDone: () -> Unit, onRetry: () -> 
                         Spacer(Modifier.height(KSpacing.lg))
                         Text(stringResource(R.string.wallet_success_title), style = MaterialTheme.typography.titleLarge, color = colors.onBackground)
                         Spacer(Modifier.height(KSpacing.sm))
-                        Text(stringResource(R.string.wallet_success_body, fmt.format(step.credits)), style = MaterialTheme.typography.bodyMedium,
-                            color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+                        Text(
+                            stringResource(R.string.wallet_success_body, fmt.format(step.credits)),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
                         Spacer(Modifier.height(KSpacing.xxl))
                         KPrimaryButton(stringResource(R.string.wallet_done), onClick = onDone, modifier = Modifier.fillMaxWidth())
                     }
+
                     is PaymentStep.Failed -> {
                         Icon(KIcons.Error, contentDescription = null, tint = colors.danger, modifier = Modifier.size(56.dp))
                         Spacer(Modifier.height(KSpacing.lg))
                         Text(stringResource(R.string.wallet_fail_title), style = MaterialTheme.typography.titleLarge, color = colors.onBackground)
                         Spacer(Modifier.height(KSpacing.sm))
-                        Text(stringResource(R.string.wallet_fail_body), style = MaterialTheme.typography.bodyMedium,
-                            color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+                        Text(
+                            stringResource(R.string.wallet_fail_body),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
                         Spacer(Modifier.height(KSpacing.xxl))
                         KPrimaryButton(stringResource(R.string.wallet_retry), onClick = onRetry, modifier = Modifier.fillMaxWidth())
                         TextButton(onClick = onChange) { Text(stringResource(R.string.wallet_change_method), color = colors.onBackground) }
                     }
+
                     else -> Unit
                 }
             }

@@ -4,21 +4,21 @@ import ai.tthoron.core.model.Account
 import ai.tthoron.core.model.Agent
 import ai.tthoron.core.model.AppStatus
 import ai.tthoron.core.model.AspectRatio
-import ai.tthoron.core.model.GeneratedImage
-import ai.tthoron.core.model.ImageStyle
-import ai.tthoron.core.model.LibraryFile
-import ai.tthoron.core.model.Workspace
 import ai.tthoron.core.model.AuthError
-import ai.tthoron.core.model.OtpChannel
-import ai.tthoron.core.model.PaymentMethod
-import ai.tthoron.core.model.Plan
-import ai.tthoron.core.model.TopUpPack
-import ai.tthoron.core.model.UsageReport
-import ai.tthoron.core.model.WalletTransaction
 import ai.tthoron.core.model.ChatMessage
 import ai.tthoron.core.model.ChatModel
 import ai.tthoron.core.model.Conversation
+import ai.tthoron.core.model.GeneratedImage
+import ai.tthoron.core.model.ImageStyle
+import ai.tthoron.core.model.LibraryFile
+import ai.tthoron.core.model.OtpChannel
+import ai.tthoron.core.model.PaymentMethod
+import ai.tthoron.core.model.Plan
 import ai.tthoron.core.model.ThemeMode
+import ai.tthoron.core.model.TopUpPack
+import ai.tthoron.core.model.UsageReport
+import ai.tthoron.core.model.WalletTransaction
+import ai.tthoron.core.model.Workspace
 import kotlinx.coroutines.flow.Flow
 
 interface ChatRepository {
@@ -62,6 +62,7 @@ interface SessionRepository {
 /** Sign-in flows. Each call returns null on success, or the reason it failed. */
 interface AuthRepository {
     suspend fun signInWithGoogle(): AuthError?
+
     /** Phone channels the server can deliver right now; empty hides phone sign-in. */
     suspend fun phoneChannels(): List<OtpChannel>
     suspend fun requestOtp(phone: String, channel: OtpChannel): AuthError?

@@ -1,41 +1,41 @@
 package ai.tthoron.app
 
-import ai.tthoron.core.designsystem.icon.KIcons
 import ai.tthoron.app.shell.TthoronAppShell
-import ai.tthoron.core.designsystem.theme.KTheme
 import ai.tthoron.core.designsystem.brand.TthoronSplash
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import kotlinx.coroutines.delay
-import ai.tthoron.core.model.ThemeMode
 import ai.tthoron.core.designsystem.component.KBlockerScreen
+import ai.tthoron.core.designsystem.icon.KIcons
+import ai.tthoron.core.designsystem.theme.KTheme
 import ai.tthoron.core.model.AppStatus
+import ai.tthoron.core.model.ThemeMode
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.Color
 import android.net.Uri
-import androidx.compose.ui.res.stringResource
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.activity.compose.setContent
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -84,23 +84,27 @@ class MainActivity : ComponentActivity() {
             val retrying by viewModel.retrying.collectAsStateWithLifecycle()
             KTheme(darkTheme = dark) {
                 Box(Modifier.fillMaxSize()) {
-                    if (ready) when (status) {
-                        AppStatus.Ok -> session?.let { TthoronAppShell(it) }
-                        AppStatus.UpdateRequired -> KBlockerScreen(
-                            icon = KIcons.Update,
-                            title = stringResource(R.string.update_title),
-                            body = stringResource(R.string.update_body),
-                            actionLabel = stringResource(R.string.update_action),
-                            onAction = ::openStoreListing,
-                        )
-                        AppStatus.Maintenance -> KBlockerScreen(
-                            icon = KIcons.Maintenance,
-                            title = stringResource(R.string.maintenance_title),
-                            body = stringResource(R.string.maintenance_body),
-                            actionLabel = stringResource(R.string.maintenance_action),
-                            onAction = viewModel::retry,
-                            loading = retrying,
-                        )
+                    if (ready) {
+                        when (status) {
+                            AppStatus.Ok -> session?.let { TthoronAppShell(it) }
+
+                            AppStatus.UpdateRequired -> KBlockerScreen(
+                                icon = KIcons.Update,
+                                title = stringResource(R.string.update_title),
+                                body = stringResource(R.string.update_body),
+                                actionLabel = stringResource(R.string.update_action),
+                                onAction = ::openStoreListing,
+                            )
+
+                            AppStatus.Maintenance -> KBlockerScreen(
+                                icon = KIcons.Maintenance,
+                                title = stringResource(R.string.maintenance_title),
+                                body = stringResource(R.string.maintenance_body),
+                                actionLabel = stringResource(R.string.maintenance_action),
+                                onAction = viewModel::retry,
+                                loading = retrying,
+                            )
+                        }
                     }
                     AnimatedVisibility(splash, enter = EnterTransition.None, exit = fadeOut(tween(300))) {
                         TthoronSplash()

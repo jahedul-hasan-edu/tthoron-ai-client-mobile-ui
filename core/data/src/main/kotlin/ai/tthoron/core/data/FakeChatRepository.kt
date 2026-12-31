@@ -152,6 +152,7 @@ class FakeChatRepository @Inject constructor(
 
                 Call it with **greet("Dhaka")** and it returns `Hello, Dhaka!`.
             """.trimIndent()
+
             "summar" in p -> """
                 ## Summary
 
@@ -159,7 +160,9 @@ class FakeChatRepository @Inject constructor(
                 - **Why it matters:** less chrome means faster reading.
                 - **Next step:** attach a document and I'll summarize it section by section.
             """.trimIndent()
+
             "image" in p -> "Image generation is coming soon. For now, describe the picture you want and I'll help you refine the prompt."
+
             else -> """
                 Good question. Here's a quick take:
 
@@ -190,7 +193,8 @@ class FakeChatRepository @Inject constructor(
         "seed-1" to listOf(
             ChatMessage("s1-u", Role.User, "Plan a 3 day trip to Cox's Bazar on a budget"),
             ChatMessage(
-                "s1-a", Role.Assistant,
+                "s1-a",
+                Role.Assistant,
                 """
                 ## 3 days in Cox's Bazar
 
@@ -205,7 +209,8 @@ class FakeChatRepository @Inject constructor(
         "seed-2" to listOf(
             ChatMessage("s2-u", Role.User, "Explain Kotlin coroutines with code"),
             ChatMessage(
-                "s2-a", Role.Assistant,
+                "s2-a",
+                Role.Assistant,
                 """
                 Coroutines let you write async code that reads like normal code.
 

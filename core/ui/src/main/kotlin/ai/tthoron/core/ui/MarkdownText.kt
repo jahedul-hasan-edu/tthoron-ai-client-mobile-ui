@@ -48,6 +48,7 @@ fun MarkdownText(text: String, modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.onBackground,
                 )
+
                 is MdBlock.Heading -> Text(
                     inline(block.text, inlineCodeBg),
                     style = when (block.level) {
@@ -58,10 +59,12 @@ fun MarkdownText(text: String, modifier: Modifier = Modifier) {
                     color = colors.onBackground,
                     modifier = Modifier.padding(top = KSpacing.xs),
                 )
+
                 is MdBlock.ListItem -> Row(Modifier.padding(start = KSpacing.xs)) {
                     Text(block.marker, style = MaterialTheme.typography.bodyLarge, color = colors.onBackground, modifier = Modifier.width(22.dp))
                     Text(inline(block.text, inlineCodeBg), style = MaterialTheme.typography.bodyLarge, color = colors.onBackground)
                 }
+
                 is MdBlock.Code -> CodeBlock(block.language, block.code)
             }
         }

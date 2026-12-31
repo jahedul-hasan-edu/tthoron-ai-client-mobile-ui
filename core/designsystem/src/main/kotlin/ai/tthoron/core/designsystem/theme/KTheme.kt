@@ -31,5 +31,6 @@ fun KTheme(
 
 object KTheme {
     val colors: KColors
-        @Composable @ReadOnlyComposable get() = LocalKColors.current
+        @Composable @ReadOnlyComposable
+        get() = LocalKColors.current
 }

@@ -158,7 +158,14 @@ internal fun PlansScreen(onBack: () -> Unit, onMessage: (String) -> Unit, onComi
                     selected.monthlyBdt == 0 -> stringResource(R.string.plans_switch, selected.name)
                     else -> stringResource(R.string.plans_upgrade, selected.name)
                 },
-                onClick = { selected?.let { viewModel.subscribe(it) { onMessage(doneMessage); onBack() } } },
+                onClick = {
+                    selected?.let {
+                        viewModel.subscribe(it) {
+                            onMessage(doneMessage)
+                            onBack()
+                        }
+                    }
+                },
                 enabled = selected != null && !isCurrent,
                 loading = state.purchasing,
                 modifier = Modifier.fillMaxWidth(),

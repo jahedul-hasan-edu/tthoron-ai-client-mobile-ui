@@ -23,8 +23,21 @@ class FakeBillingRepository @Inject constructor(
     override val plans: Flow<List<Plan>> = flowOf(
         listOf(
             Plan("free", "Free", 0, 0, listOf("Fast model", "50 credits a day", "Standard image quality", "Chat history")),
-            Plan("plus", "Plus", 499, 4_790, listOf("Smart and Fast models", "3,000 credits a month", "HD images", "Docs and Lens", "Priority access"), recommended = true),
-            Plan("pro", "Pro", 1_499, 14_390, listOf("All models, including Reasoning", "12,000 credits a month", "HD images, no queue", "Agents and Workspaces", "Early features")),
+            Plan(
+                "plus",
+                "Plus",
+                499,
+                4_790,
+                listOf("Smart and Fast models", "3,000 credits a month", "HD images", "Docs and Lens", "Priority access"),
+                recommended = true,
+            ),
+            Plan(
+                "pro",
+                "Pro",
+                1_499,
+                14_390,
+                listOf("All models, including Reasoning", "12,000 credits a month", "HD images, no queue", "Agents and Workspaces", "Early features"),
+            ),
         ),
     )
 

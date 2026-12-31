@@ -87,7 +87,11 @@ internal fun WorkspacesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onCo
                         Box(Modifier.size(12.dp).background(Color(w.colorArgb), CircleShape))
                         Spacer(Modifier.width(KSpacing.lg))
                         Text(w.name, style = MaterialTheme.typography.bodyLarge, color = colors.onBackground, modifier = Modifier.weight(1f))
-                        Text(stringResource(R.string.workspace_chats, w.chatTitles.size), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        Text(
+                            stringResource(R.string.workspace_chats, w.chatTitles.size),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.onSurfaceVariant,
+                        )
                         Icon(KIcons.ChevronRight, contentDescription = null, tint = colors.onSurfaceVariant)
                     }
                 }
@@ -113,7 +117,12 @@ internal fun WorkspaceDetailScreen(onBack: () -> Unit, onComingSoon: () -> Unit,
             }
             KSectionHeader(stringResource(R.string.workspace_files), Modifier.padding(top = KSpacing.xxl, bottom = KSpacing.xs))
             if (ws.files.isEmpty()) {
-                Text(stringResource(R.string.workspace_no_files), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, modifier = Modifier.padding(start = KSpacing.lg))
+                Text(
+                    stringResource(R.string.workspace_no_files),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.padding(start = KSpacing.lg),
+                )
             } else {
                 KSettingsGroup {
                     ws.files.forEachIndexed { i, f ->

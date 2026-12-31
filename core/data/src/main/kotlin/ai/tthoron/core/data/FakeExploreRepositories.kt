@@ -79,11 +79,39 @@ class FakeLibraryRepository @Inject constructor() : LibraryRepository {
 class FakeAgentRepository @Inject constructor() : AgentRepository {
     override val agents: Flow<List<Agent>> = flowOf(
         listOf(
-            Agent("a1", "Tutor", "Explains any school or university topic step by step", "Learning", 48_200, "Teach me a topic step by step. Start by asking what I want to learn."),
-            Agent("a2", "Bangla Writer", "Writes and polishes Bangla essays, posts and letters", "Writing", 31_900, "Help me write in Bangla. Ask what I'm writing first."),
+            Agent(
+                "a1",
+                "Tutor",
+                "Explains any school or university topic step by step",
+                "Learning",
+                48_200,
+                "Teach me a topic step by step. Start by asking what I want to learn.",
+            ),
+            Agent(
+                "a2",
+                "Bangla Writer",
+                "Writes and polishes Bangla essays, posts and letters",
+                "Writing",
+                31_900,
+                "Help me write in Bangla. Ask what I'm writing first.",
+            ),
             Agent("a3", "Code Helper", "Reviews, explains and fixes your code", "Coding", 27_400, "Help me with some code. Ask me to paste it."),
-            Agent("a4", "Job Coach", "CVs, cover letters and interview practice", "Career", 19_800, "Help me prepare for a job. Ask what role I'm applying for."),
-            Agent("a5", "Shop Assistant", "Product descriptions and Facebook posts for small sellers", "Business", 15_100, "Help me write posts for my online shop. Ask what I sell."),
+            Agent(
+                "a4",
+                "Job Coach",
+                "CVs, cover letters and interview practice",
+                "Career",
+                19_800,
+                "Help me prepare for a job. Ask what role I'm applying for.",
+            ),
+            Agent(
+                "a5",
+                "Shop Assistant",
+                "Product descriptions and Facebook posts for small sellers",
+                "Business",
+                15_100,
+                "Help me write posts for my online shop. Ask what I sell.",
+            ),
             Agent("a6", "Recipe Guide", "Deshi recipes from what's in your kitchen", "Lifestyle", 12_600, "Suggest a recipe. Ask what ingredients I have."),
         ),
     )
@@ -92,12 +120,30 @@ class FakeAgentRepository @Inject constructor() : AgentRepository {
 @Singleton
 class FakeWorkspaceRepository @Inject constructor() : WorkspaceRepository {
     private val all = listOf(
-        Workspace("w1", "Thesis", 0xFF6366F1, "I'm writing an MSc thesis on river erosion in Bangladesh. Use formal academic English and cite sources.",
-            listOf("Thesis draft v3.pdf", "Field data.csv"), listOf("Literature review outline", "Fix chapter 2 flow", "Methodology wording")),
-        Workspace("w2", "Online shop", 0xFFF59E0B, "I sell handmade jewellery on Facebook. Keep replies short, friendly and in Banglish.",
-            listOf("Price list.xlsx"), listOf("Eid sale post", "Reply to a late-delivery complaint")),
-        Workspace("w3", "Learning Kotlin", 0xFF10B981, "I'm a beginner learning Kotlin for Android. Explain simply with small examples.",
-            emptyList(), listOf("What is a coroutine?")),
+        Workspace(
+            "w1",
+            "Thesis",
+            0xFF6366F1,
+            "I'm writing an MSc thesis on river erosion in Bangladesh. Use formal academic English and cite sources.",
+            listOf("Thesis draft v3.pdf", "Field data.csv"),
+            listOf("Literature review outline", "Fix chapter 2 flow", "Methodology wording"),
+        ),
+        Workspace(
+            "w2",
+            "Online shop",
+            0xFFF59E0B,
+            "I sell handmade jewellery on Facebook. Keep replies short, friendly and in Banglish.",
+            listOf("Price list.xlsx"),
+            listOf("Eid sale post", "Reply to a late-delivery complaint"),
+        ),
+        Workspace(
+            "w3",
+            "Learning Kotlin",
+            0xFF10B981,
+            "I'm a beginner learning Kotlin for Android. Explain simply with small examples.",
+            emptyList(),
+            listOf("What is a coroutine?"),
+        ),
     )
     override val workspaces: Flow<List<Workspace>> = flowOf(all)
     override fun workspace(id: String): Flow<Workspace?> = workspaces.map { list -> list.firstOrNull { it.id == id } }

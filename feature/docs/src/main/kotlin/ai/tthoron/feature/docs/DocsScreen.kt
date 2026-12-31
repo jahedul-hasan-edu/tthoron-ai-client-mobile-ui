@@ -119,10 +119,22 @@ internal fun DocsScreen(onBack: () -> Unit, onOpenConversation: (String) -> Unit
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.fillMaxWidth()
                         .drawBehind {
-                            drawRoundRect(outline, style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 12f))),
-                                cornerRadius = CornerRadius(20.dp.toPx()))
+                            drawRoundRect(
+                                outline,
+                                style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 12f))),
+                                cornerRadius = CornerRadius(20.dp.toPx()),
+                            )
                         }
-                        .clickable { picker.launch(arrayOf("application/pdf", "text/*", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")) }
+                        .clickable {
+                            picker.launch(
+                                arrayOf(
+                                    "application/pdf",
+                                    "text/*",
+                                    "application/msword",
+                                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                ),
+                            )
+                        }
                         .padding(vertical = 48.dp),
                 ) {
                     Icon(KIcons.Docs, contentDescription = null, tint = colors.onBackground, modifier = Modifier.size(40.dp))
@@ -133,11 +145,20 @@ internal fun DocsScreen(onBack: () -> Unit, onOpenConversation: (String) -> Unit
                 }
             } else {
                 Surface(shape = KShapes.medium, color = colors.surfaceVariant, modifier = Modifier.fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = KSpacing.lg, top = KSpacing.xs, bottom = KSpacing.xs)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(start = KSpacing.lg, top = KSpacing.xs, bottom = KSpacing.xs),
+                    ) {
                         Icon(KIcons.Docs, contentDescription = null, tint = colors.onBackground)
                         Spacer(Modifier.size(KSpacing.md))
                         Column(Modifier.weight(1f)) {
-                            Text(doc.name, style = MaterialTheme.typography.bodyLarge, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                doc.name,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = colors.onBackground,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                             Text(formatSize(doc.sizeBytes), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         }
                         IconButton(onClick = viewModel::clear) {
@@ -145,8 +166,12 @@ internal fun DocsScreen(onBack: () -> Unit, onOpenConversation: (String) -> Unit
                         }
                     }
                 }
-                Text(stringResource(R.string.docs_hint), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
-                    modifier = Modifier.padding(top = KSpacing.md).align(Alignment.CenterHorizontally))
+                Text(
+                    stringResource(R.string.docs_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.padding(top = KSpacing.md).align(Alignment.CenterHorizontally),
+                )
             }
         }
         if (state.doc != null) {

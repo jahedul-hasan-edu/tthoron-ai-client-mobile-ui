@@ -39,7 +39,11 @@ fun GeneratedArt(seed: Long, modifier: Modifier = Modifier) {
         blobs.forEachIndexed { i, (x, y, rad) ->
             val c = palette[(i + 2) % palette.size]
             val center = Offset(x * size.width, y * size.height)
-            drawCircle(Brush.radialGradient(listOf(c.copy(alpha = 0.85f), c.copy(alpha = 0f)), center, rad * size.minDimension), rad * size.minDimension, center)
+            drawCircle(
+                Brush.radialGradient(listOf(c.copy(alpha = 0.85f), c.copy(alpha = 0f)), center, rad * size.minDimension),
+                rad * size.minDimension,
+                center,
+            )
         }
     }
 }

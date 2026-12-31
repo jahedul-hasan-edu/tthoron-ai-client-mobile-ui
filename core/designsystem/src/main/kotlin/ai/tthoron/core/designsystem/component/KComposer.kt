@@ -6,14 +6,16 @@ import ai.tthoron.core.designsystem.theme.KSpacing
 import ai.tthoron.core.designsystem.theme.KTheme
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -34,8 +36,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 
 private enum class TrailingAction { Mic, Send, Stop }
 
@@ -119,6 +119,7 @@ fun KComposer(
                         TrailingAction.Mic -> IconButton(onClick = onVoice, enabled = enabled) {
                             Icon(KIcons.Mic, contentDescription = stringResource(R.string.ds_voice_input), tint = colors.onBackground)
                         }
+
                         TrailingAction.Send -> CircleAction(
                             icon = KIcons.Send,
                             contentDescription = stringResource(R.string.ds_send),
@@ -128,6 +129,7 @@ fun KComposer(
                                 onSend()
                             },
                         )
+
                         TrailingAction.Stop -> CircleAction(
                             icon = KIcons.Stop,
                             contentDescription = stringResource(R.string.ds_stop),

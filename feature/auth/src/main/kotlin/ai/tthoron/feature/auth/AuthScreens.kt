@@ -1,13 +1,13 @@
 package ai.tthoron.feature.auth
 
-import ai.tthoron.core.designsystem.icon.KIcons
+import ai.tthoron.core.designsystem.brand.TthoronMark
+import ai.tthoron.core.designsystem.brand.TthoronWordmark
 import ai.tthoron.core.designsystem.component.KBackTopBar
 import ai.tthoron.core.designsystem.component.KPrimaryButton
+import ai.tthoron.core.designsystem.icon.KIcons
 import ai.tthoron.core.designsystem.theme.KShapes
 import ai.tthoron.core.designsystem.theme.KSpacing
 import ai.tthoron.core.designsystem.theme.KTheme
-import ai.tthoron.core.designsystem.brand.TthoronMark
-import ai.tthoron.core.designsystem.brand.TthoronWordmark
 import ai.tthoron.core.model.AuthError
 import ai.tthoron.core.model.OtpChannel
 import ai.tthoron.core.navigation.OtpRoute
@@ -33,10 +33,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -186,7 +186,20 @@ private fun OtpScreen(onBack: () -> Unit, viewModel: OtpViewModel = hiltViewMode
         Column(Modifier.weight(1f).padding(horizontal = KSpacing.xxl)) {
             Text(stringResource(R.string.auth_otp_title), style = MaterialTheme.typography.headlineSmall, color = colors.onBackground)
             Spacer(Modifier.height(KSpacing.sm))
-            Text(stringResource(if (state.channel == OtpChannel.WhatsApp) R.string.auth_otp_body_whatsapp else R.string.auth_otp_body, state.phone), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            Text(
+                stringResource(
+                    if (state.channel ==
+                        OtpChannel.WhatsApp
+                    ) {
+                        R.string.auth_otp_body_whatsapp
+                    } else {
+                        R.string.auth_otp_body
+                    },
+                    state.phone,
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+            )
             Spacer(Modifier.height(KSpacing.xxl))
             OutlinedTextField(
                 value = state.code,

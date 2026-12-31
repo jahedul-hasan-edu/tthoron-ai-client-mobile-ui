@@ -83,6 +83,7 @@ internal fun ModelPickerSheet(
                             label = { Text(stringResource(R.string.thread_upgrade)) },
                             leadingIcon = { Icon(KIcons.Lock, contentDescription = null, modifier = Modifier.size(16.dp)) },
                         )
+
                         isSelected -> Icon(KIcons.Check, contentDescription = null, tint = colors.onBackground)
                     }
                 }

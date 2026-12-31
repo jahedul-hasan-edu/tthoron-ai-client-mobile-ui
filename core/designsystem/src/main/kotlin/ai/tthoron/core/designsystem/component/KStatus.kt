@@ -74,8 +74,13 @@ fun KBlockerScreen(
         Spacer(Modifier.height(KSpacing.xxl))
         Text(title, style = MaterialTheme.typography.headlineSmall, color = colors.onBackground, textAlign = TextAlign.Center)
         Spacer(Modifier.height(KSpacing.sm))
-        Text(body, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 340.dp))
+        Text(
+            body,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(max = 340.dp),
+        )
         Spacer(Modifier.weight(1f))
         KPrimaryButton(actionLabel, onClick = onAction, loading = loading, modifier = Modifier.fillMaxWidth())
     }

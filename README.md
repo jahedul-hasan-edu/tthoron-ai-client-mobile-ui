@@ -73,11 +73,18 @@ adb shell am start -n ai.tthoron.app.debug/ai.tthoron.app.MainActivity
 
 If Gradle can't find Java, run `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"` first.
 
-**Tests:**
+**Checks.** Run before finishing any change. This covers formatting, lint, unit tests and screenshots:
 
 ```powershell
-.\gradlew.bat testDebugUnitTest
+.\gradlew.bat checkAll
 ```
+
+| To | Run |
+|---|---|
+| Fix formatting | `.\gradlew.bat spotlessApply` |
+| Record screenshots after an **intended** UI change | `.\gradlew.bat :app:recordRoborazziDebug` |
+
+Baselines are in `app/src/test/screenshots`. When a screenshot check fails, before and after images are in `app/build/outputs/roborazzi`.
 
 ## 3. Publish
 
@@ -111,4 +118,4 @@ Tracks and rollout come from `PLAY_CONFIG` in `.env`. To widen or finish a rollo
 
 > Release builds still contain the fake data and sign-in, so don't publish to production yet.
 
-Architecture and module specs: [SPEC.md](SPEC.md)
+Architecture and module specs: [SPEC.md](SPEC.md) · [Development standards](ANDROID_STANDARDS.md) · [UI and UX plan](UI_UX_PLAN.md)

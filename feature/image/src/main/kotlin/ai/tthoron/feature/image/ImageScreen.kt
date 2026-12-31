@@ -174,8 +174,12 @@ internal fun ImagesScreen(onBack: () -> Unit, onTopUp: () -> Unit, onComingSoon:
                 KCostChip(stringResource(R.string.image_cost, state.cost), Modifier.padding(start = KSpacing.sm))
             }
             if (!state.canAfford) {
-                KInlineError(stringResource(R.string.image_not_enough), stringResource(R.string.image_top_up), onTopUp,
-                    Modifier.padding(horizontal = KSpacing.gutter))
+                KInlineError(
+                    stringResource(R.string.image_not_enough),
+                    stringResource(R.string.image_top_up),
+                    onTopUp,
+                    Modifier.padding(horizontal = KSpacing.gutter),
+                )
             }
             KComposer(
                 value = state.prompt,

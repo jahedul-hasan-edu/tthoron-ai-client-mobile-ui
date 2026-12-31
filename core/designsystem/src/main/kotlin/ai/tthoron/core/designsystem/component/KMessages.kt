@@ -200,7 +200,12 @@ fun KScrollToBottomButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         modifier = modifier.size(36.dp),
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Icon(KIcons.ScrollDown, contentDescription = stringResource(R.string.ds_scroll_to_bottom), tint = colors.onBackground, modifier = Modifier.size(20.dp))
+            Icon(
+                KIcons.ScrollDown,
+                contentDescription = stringResource(R.string.ds_scroll_to_bottom),
+                tint = colors.onBackground,
+                modifier = Modifier.size(20.dp),
+            )
         }
     }
 }
