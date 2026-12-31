@@ -1,0 +1,73 @@
+package ai.tthoron.core.designsystem.icon
+
+import ai.tthoron.core.designsystem.R
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+
+/**
+ * App icon set: Material Symbols Rounded, weight 400, 24 dp (04 §5), bundled as vector drawables
+ * in res/drawable/ks_*.xml. Read them inside composition only.
+ */
+object KIcons {
+    val Menu: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_menu)
+    val NewChat: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_edit_note)
+    val Send: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_arrow_upward)
+    val Stop: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_stop_fill1)
+    val Attach: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_add)
+    val Mic: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_mic)
+    val Copy: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_content_copy)
+    val Check: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_check)
+    val Regenerate: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_refresh)
+    val ThumbUp: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_thumb_up)
+    val ThumbUpFilled: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_thumb_up_fill1)
+    val ThumbDown: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_thumb_down)
+    val ThumbDownFilled: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_thumb_down_fill1)
+    val Share: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_share)
+    val More: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_more_horiz)
+    val Edit: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_edit)
+    val Rename: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_edit)
+    val Delete: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_delete)
+    val ExpandMore: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_keyboard_arrow_down)
+    val ChevronRight: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_chevron_right)
+    val Back: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_arrow_back)
+    val Close: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_close)
+    val Search: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_search)
+    val ScrollDown: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_arrow_downward)
+    val Lock: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_lock)
+    val Error: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_error)
+    val Image: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_image)
+    val Docs: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_description)
+    val Lens: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_center_focus_weak)
+    val Agents: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_smart_toy)
+    val Library: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_photo_library)
+    val Workspace: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_folder)
+    val Code: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_code)
+    val Idea: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_lightbulb)
+    val Credits: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_toll)
+    val Wallet: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_account_balance_wallet)
+    val Plan: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_workspace_premium)
+    val Usage: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_bar_chart)
+    val Personalize: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_star)
+    val Appearance: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_palette)
+    val Language: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_language)
+    val Notifications: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_notifications)
+    val Help: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_help)
+    val About: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_info)
+    val SignOut: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_logout)
+    val ThemeSystem: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_brightness_auto)
+    val ThemeLight: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_light_mode)
+    val ThemeDark: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_dark_mode)
+    val Camera: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_photo_camera)
+    val Photos: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_photo_library)
+    val AttachFile: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_attach_file)
+    val Phone: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_phone_android)
+    val Card: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_credit_card)
+    val FlashOn: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_flash_on)
+    val FlashOff: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_flash_off)
+    val Offline: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_cloud_off)
+    val Maintenance: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_construction)
+    val Update: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_system_update)
+    val Incoming: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_south_west)
+    val Outgoing: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ks_north_east)
+}
