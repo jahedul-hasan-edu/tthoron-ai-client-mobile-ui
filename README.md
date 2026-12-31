@@ -81,17 +81,34 @@ If Gradle can't find Java, run `$env:JAVA_HOME = "C:\Program Files\Android\Andro
 
 ## 3. Publish
 
-**Today (manual).** Release signing isn't set up in Gradle yet.
+**Set up once**
 
-1. Raise `versionCode` (and `versionName`) in [app/build.gradle.kts](app/build.gradle.kts).
-2. In Android Studio, choose **Build → Generate Signed App Bundle** and pick the `release` variant.
-3. Upload the `.aab` in Play Console to **Internal testing**, then promote it to **Production**.
+1. Do the Play Console and Google Cloud steps in the [publishing plan](PUBLISHING_PLAN.md#1-play-console-and-google-cloud-manual-once).
+2. Fill in `SIGNING_CONFIG` in `.env` (keystore and Play service account). It is secret, so never commit it.
+3. Build the first bundle and upload it by hand in Play Console. Google requires this for a new app:
 
-**Planned (one command).** These commands **don't work yet**. The [publishing plan](PUBLISHING_PLAN.md) adds them, with the track and rollout read from `.env`:
+```powershell
+.\gradlew.bat :app:bundleRelease
+```
 
-| Target | Command |
-|---|---|
-| Internal testing | `.\gradlew.bat :app:publishToPlay "-Ptarget=internal"` |
-| Production | `.\gradlew.bat :app:publishToPlay "-Ptarget=production"` |
+The bundle is saved to `app/build/outputs/bundle/release/app-release.aab`.
+
+**Every release**
+
+Raise `versionName` in [app/build.gradle.kts](app/build.gradle.kts) and update the [release notes](app/src/main/play/release-notes/en-US/default.txt). Upload to internal testing (`versionCode` is picked for you):
+
+```powershell
+.\gradlew.bat :app:publishToPlay "-Ptarget=internal"
+```
+
+After testing, promote that same build to production. By default it goes to 10% of users:
+
+```powershell
+.\gradlew.bat :app:publishToPlay "-Ptarget=production"
+```
+
+Tracks and rollout come from `PLAY_CONFIG` in `.env`. To widen or finish a rollout, see [day-to-day release](PUBLISHING_PLAN.md#day-to-day-release). Add `--dry-run` to list the tasks without publishing.
+
+> Release builds still contain the fake data and sign-in, so don't publish to production yet.
 
 Architecture and module specs: [SPEC.md](SPEC.md)

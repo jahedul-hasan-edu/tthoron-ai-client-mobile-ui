@@ -1,6 +1,6 @@
 # Google Play publishing plan
 
-**Status:** proposed, nothing here is built yet.
+**Status:** steps 2 and 3 are built. Steps 1, 4 and 5 are open, and nothing has been uploaded to Play.
 
 **Goal:** publish to internal testing or production with one command, with the behaviour set in configuration.
 
@@ -25,7 +25,7 @@ The upload uses [Gradle Play Publisher](https://github.com/Triple-T/gradle-play-
 
 ## Configuration
 
-Two new variables in `.env`, next to `APP_CONFIG`. As with `APP_CONFIG`, an environment variable of the same name wins, so CI needs no file.
+Two variables in `.env`, next to `APP_CONFIG`. As with `APP_CONFIG`, an environment variable of the same name wins, so CI needs no file.
 
 ```dotenv
 PLAY_CONFIG='{
@@ -43,7 +43,7 @@ SIGNING_CONFIG='{
 }'
 ```
 
-- `PLAY_CONFIG` holds no secrets. `status` is `draft`, `inProgress` (staged rollout) or `completed`. `user_fraction` is only used with `inProgress`.
+- `PLAY_CONFIG` is optional and holds no secrets. The values above are the defaults. `status` is `draft`, `inProgress` (staged rollout) or `completed`. `user_fraction` is only used with `inProgress`.
 - `SIGNING_CONFIG` is secret. It must never reach `BuildConfig`, logs or git. The key files stay outside the repo.
 
 ## Steps
@@ -60,33 +60,23 @@ SIGNING_CONFIG='{
 5. Invite the service account in Play Console → **Users and permissions**, for this app only, with permission to release to testing tracks and to production.
 6. Add internal testers and complete the store listing and app content forms.
 
-### 2. Release signing
+### 2. Release signing (done)
 
-In `app/build.gradle.kts`:
+`app/build.gradle.kts` signs release builds with the keystore in `SIGNING_CONFIG`. Without it, release builds are unsigned.
 
-- Move the `.env` reading into a small helper shared by all three variables.
-- Add a `release` signing config built from `SIGNING_CONFIG` (resolves `TODO(APP-001)`).
-- If `SIGNING_CONFIG` is missing, keep building unsigned so other developers aren't blocked.
+### 3. Publishing task (done, not yet tried against Play)
 
-**Done when** `:app:bundleRelease` makes a signed bundle, and still works without `SIGNING_CONFIG`.
+- `publishToPlay` runs GPP's `publishReleaseBundle` for `upload` and `promoteReleaseArtifact` for `promote`.
+- Bad settings, missing files and unknown targets stop the build before anything is uploaded.
+- GPP picks the next free `versionCode` on upload. `versionName` stays manual.
+- Release notes are in `app/src/main/play/release-notes/en-US/default.txt` (500 characters at most).
 
-### 3. Publishing task
-
-- Add GPP to `gradle/libs.versions.toml` and apply it in `:app`.
-- Read the `PLAY_CONFIG` section named by `-Ptarget` and pass its values to GPP.
-- Register `publishToPlay`, which runs `publishReleaseBundle` for `upload` and `promoteReleaseArtifact` for `promote`.
-- Stop with a clear error on an unknown target, invalid setting or missing credentials.
-- Set the version code strategy to `AUTO`, so GPP picks the next free `versionCode`. `versionName` stays manual.
-- Add release notes in `app/src/main/play/release-notes/en-US/default.txt` (500 characters at most).
-- Add both variables to `.env.example`, with empty secrets.
-
-**Done when** an internal upload with `"status": "draft"` appears in Play Console.
+**Still to check:** an upload with `"status": "draft"` appears in Play Console.
 
 ### 4. First releases
 
 1. Publish to `internal` and install from the tester link. Check sign-in, because Play re-signs the app with a different key.
 2. Publish to `production` with `"status": "completed"`. Staged rollout only works for updates, not for the first production release.
-3. Update the README: remove the "planned" note and the manual steps.
 
 ### 5. CI (later)
 
